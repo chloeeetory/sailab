@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이랩 AI 레벨 테스트</title>
+<meta name="description" content="내 직무 상황 6문항으로 알아보는 나의 AI 활용 레벨과 유형. 2분이면 끝나요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사이랩">
+<meta property="og:title" content="사이랩 AI 레벨 테스트">
+<meta property="og:description" content="내 직무 상황 6문항으로 알아보는 나의 AI 활용 레벨과 유형. 2분이면 끝나요.">
+<meta property="og:image" content="https://chloeeetory.github.io/sailab/og-level.png">
+<meta property="og:url" content="https://chloeeetory.github.io/sailab/level.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* VOICE everyday, playful but tidy: a quiz people screenshot and share
+   IDEA an engineering datasheet / exam sheet that rates your AI habits
+   PICTURE the live question card, then the result card with four stat bars
+   COLOUR white ground, black ink, cobalt #1240e0 strip and marks, pale #eef2ff panels, signal red for the weak spot
+   TYPE Space Grotesk for numbers + IBM Plex Sans KR for text
+   LAYOUT laptop: strip on top, one working column; result splits summary | card. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9edff);--mut:light-dark(#4a5068,#a6aecb);--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d5dcf5,#27305a);--co:light-dark(#1240e0,#4d73ff);--red:light-dark(#d92d3a,#ff6b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+.num{font-family:"Space Grotesk","IBM Plex Sans KR",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:#1240e0;color:#fff;padding-block:clamp(20px,3vw,32px)}
+.strip .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
+.strip h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.strip p{margin:6px 0 0;font-size:16px;opacity:.9}
+.tag{font-size:13px;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:4px 12px;white-space:nowrap}
+</style>
+<header class="strip band">
+  <div class="wrap">
+    <div>
+      <h1>AI 레벨 테스트</h1>
+      <p>내 직무 상황 6문항, 2분이면 끝나요</p>
+    </div>
+    <a class="tag" href="./" style="color:#fff;text-decoration:none">사이랩 홈</a>
+  </div>
+</header>
+
+<style>
+.panel{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px)}
+h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 16px;letter-spacing:-.01em}
+h3{font-size:16px;margin:24px 0 10px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.job{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:16px;min-height:44px}
+.job b{display:block;font-size:18px}
+.job span{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.job[aria-pressed=true]{border-color:var(--co);box-shadow:inset 0 0 0 1px var(--co)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.go{margin-top:24px;background:var(--co);color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px;font-weight:700;min-height:52px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--mut);font-size:13px;margin:14px 0 0}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:var(--mut);cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--co)}
+@media(max-width:600px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band">
+<div class="wrap">
+
+<section id="vStart" class="panel" aria-labelledby="tStart">
+  <h2 id="tStart">어떤 일을 하세요?</h2>
+  <div class="jobs" id="jobs"></div>
+  <h3>연령대 <small style="color:var(--mut);font-weight:400">(선택, 결과 카드에만 표시)</small></h3>
+  <div class="chips" id="ages"></div>
+  <button class="go" id="go" disabled>테스트 시작</button>
+  <label class="consent"><input type="checkbox" id="consent" checked> 익명 통계(직무·연령대·결과) 제공에 동의합니다. 이름·연락처 같은 개인정보는 받지 않습니다.</label>
+  <p class="note">공식 역량 평가가 아닌 재미용 테스트입니다.</p>
+</section>
+
+<style>
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--co);transition:width .25s}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px;margin-bottom:8px}
+.qtext{font-size:clamp(20px,2.6vw,24px);line-height:1.4;font-weight:700;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px 16px;min-height:52px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.opt:hover{border-color:var(--co)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--pale);display:grid;place-items:center;font-weight:700;font-size:14px}
+.back{margin-top:16px;background:none;border:0;color:var(--mut);padding:10px 0;min-height:44px;font-size:15px}
+</style>
+<section id="vQ" class="panel" hidden aria-live="polite">
+  <div class="prog"><i id="bar" style="width:0"></i></div>
+  <div class="qhead"><span id="qJob"></span><span class="num" id="qNum"></span></div>
+  <p class="qtext" id="qText"></p>
+  <ul class="opts" id="opts"></ul>
+  <button class="back" id="back">← 이전 문항</button>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+.lv{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lv .num{font-size:clamp(56px,9vw,80px);line-height:1;color:var(--co);font-weight:700;letter-spacing:-.03em}
+.lv b{font-size:22px}
+.type{font-size:clamp(22px,3vw,28px);font-weight:700;margin:14px 0 4px}
+.desc{margin:0 0 18px;color:var(--mut)}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0}
+.row .tr{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--co);border-radius:99px}
+.row.weak .tr i{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.roast{margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 10px 10px 0}
+.next{margin:12px 0 0}
+.cardbox img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--bg);border:1px solid var(--co);color:var(--co);border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px}
+.btn.solid{background:var(--co);color:#fff}
+.verify{margin-top:24px}
+.verify pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.6 "IBM Plex Sans KR",sans-serif;margin:12px 0 0}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vR" hidden>
+  <div class="res">
+    <div class="panel">
+      <div class="lv"><span class="num" id="rLv"></span><b id="rLvName"></b></div>
+      <p class="type" id="rType"></p>
+      <p class="desc" id="rDesc"></p>
+      <div id="rBars"></div>
+      <p class="roast" id="rRoast"></p>
+      <p class="next" id="rNext"></p>
+      <p class="note">추천 강의·프롬프트 팩 연결 자리입니다 (시제품에서는 비어 있음).</p>
+    </div>
+    <div class="cardbox">
+      <img id="rImg" alt="AI 레벨 테스트 결과 카드">
+      <p class="note">버튼이 안 되면 카드를 길게 눌러 저장하세요.</p>
+      <div class="btns">
+        <a class="btn solid" id="dl" download="sailab-ai-level.png">카드 이미지 저장</a>
+        <button class="btn" id="shareRes">공유하기</button>
+        <button class="btn" id="cpRes">결과 문구 복사</button>
+        <button class="btn" id="again">다시 하기</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel verify">
+    <h2 style="margin-bottom:6px">실전 검증: 내 AI에게 진짜 실력 물어보기</h2>
+    <p class="desc" style="margin:0">설문은 자기 평가일 뿐이에요. 아래 문장을 평소 쓰는 AI(ChatGPT, Claude, Gemini 등)에 붙여넣으면 실제 대화 습관으로 다시 평가해 줍니다.</p>
+    <pre id="vPrompt"></pre>
+    <div class="btns"><button class="btn solid" id="cpPrompt">프롬프트 복사</button></div>
+  </div>
+  <div class="panel verify" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+    <p style="margin:0;font-size:18px;font-weight:700">가볍게 하나 더: AI랑 나, 무슨 사이?</p>
+    <a class="btn solid" href="type.html">유형 테스트 하러 가기 →</a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="band" style="padding-block:20px;color:var(--mut);font-size:13px"><div class="wrap">© 2026 사이랩. 문항, 결과 유형, 디자인의 무단 복제를 금합니다. 익명 통계 외의 개인정보는 수집하지 않습니다.</div></footer>
+
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const DIM={D:'위임력',C:'대화력',V:'검증력',S:'안전감각'};
+const JOBS=[
+ {id:'office',name:'사무직',sub:'보고서 · 메일 · 엑셀',qs:[
+  ['내일까지 30쪽 회의자료를 상사용 1장 요약으로 만들어야 한다.',[['전체를 붙여넣고 "요약해줘" 한 줄',{D:1}],['읽을 사람·분량·형식을 정해서 요청',{D:2,C:1}],['요약을 받은 뒤 핵심 숫자를 원문과 대조',{D:1,V:2}],['시간이 걸려도 직접 읽고 정리',{}]]],
+  ['AI가 그럴듯하지만 처음 듣는 사내 규정 조항을 알려줬다.',[['그대로 보고서에 쓴다',{}],['"출처 알려줘"라고 다시 묻는다',{C:1,V:1}],['원문 규정을 직접 찾아 확인한다',{V:3}],['불안해서 그 부분만 뺀다',{V:1}]]],
+  ['거래처 연락처가 담긴 엑셀을 정리해야 한다.',[['파일을 통째로 AI에 올린다',{D:1}],['이름·연락처를 가린 뒤 올린다',{S:3,D:1}],['회사 AI 사용 규정부터 확인한다',{S:2}],['무서워서 AI는 안 쓴다',{S:1}]]],
+  ['AI의 첫 답변이 마음에 들지 않는다.',[['포기하고 직접 한다',{}],['같은 질문을 다시 던진다',{C:1}],['뭐가 아쉬운지 짚어서 고쳐 달라고 한다',{C:3}],['원하는 예시를 주고 이렇게 써 달라고 한다',{C:2,D:1}]]],
+  ['매주 반복되는 주간보고를 써야 한다.',[['매번 처음부터 새로 쓴다',{}],['지난주 파일을 복사해 고친다',{D:1}],['입력 항목과 양식을 정한 프롬프트를 저장해 두고 쓴다',{D:3,C:1}],['동료가 쓰는 프롬프트를 얻어 쓴다',{D:2}]]],
+  ['AI로 쓴 메일을 대표에게 보내기 직전이다.',[['바로 보낸다',{D:1}],['어색한 표현만 훑어본다',{V:1}],['사실·숫자·받는 사람 이름까지 확인한다',{V:3}],['AI에게 "검토해줘"를 한 번 더 시킨다',{V:1,C:1}]]]
+ ]},
+ {id:'mkt',name:'마케터',sub:'카피 · 콘텐츠 · 리포트',qs:[
+  ['신제품 SNS 문구 10개가 오늘 필요하다.',[['"광고 문구 써줘"',{D:1}],['타깃·톤·글자 수·금지어를 정해서 요청',{D:2,C:1}],['문구마다 근거를 묻고 A/B 후보를 고른다',{C:2,V:1}],['직접 쓴다',{}]]],
+  ['AI가 문구에 "MZ의 73%가 선호" 같은 통계를 넣었다.',[['그대로 쓴다',{}],['출처를 물어본다',{C:1,V:1}],['원 조사 자료를 찾아보고 없으면 뺀다',{V:3}],['"약 70%"로 뭉뚱그려 쓴다',{}]]],
+  ['경쟁사 캠페인과 비슷한 이미지를 만들라는 지시를 받았다.',[['경쟁사 이미지를 넣고 똑같이 생성',{D:1}],['콘셉트만 참고해 새로 만들고 저작권·상표를 점검',{S:3,D:1}],['팀에 사용 규정을 먼저 묻는다',{S:2}],['AI 이미지는 안 쓴다',{S:1}]]],
+  ['고객 리뷰 500개를 분석해야 한다.',[['하나씩 읽는다',{}],['통째로 넣고 "분석해줘"',{D:1}],['분류 기준을 주고 항목별 집계와 대표 예시를 요청',{D:2,C:2}],['결과 일부를 원본 리뷰와 대조한다',{V:2,D:1}]]],
+  ['생성된 결과물이 전부 비슷비슷하다.',[['그냥 하나 고른다',{}],['다시 생성 버튼만 누른다',{C:1}],['페르소나와 차별점을 추가로 알려준다',{C:3}],['잘된 예시를 보여주고 변주를 요청한다',{C:2,D:1}]]],
+  ['매달 성과 리포트를 만든다.',[['매번 새로 만든다',{}],['지난달 파일에 숫자만 바꾼다',{D:1}],['데이터만 붙이면 리포트가 나오는 프롬프트를 만들어 둔다',{D:3,C:1}],['숫자는 직접, 문장만 AI에게',{D:2,V:1}]]]
+ ]},
+ {id:'eng',name:'연구·엔지니어',sub:'자료조사 · 데이터 · 보고서',qs:[
+  ['관련 논문·특허 동향을 조사해야 한다.',[['"최신 논문 알려줘"',{D:1}],['키워드·기간·출처 조건을 정해서 요청',{D:2,C:1}],['AI가 준 논문 제목이 실제로 있는지 DB에서 확인',{V:3}],['AI 없이 DB 검색만 한다',{}]]],
+  ['AI가 계산식과 결과값을 알려줬다.',[['그대로 쓴다',{}],['단위와 가정을 다시 묻는다',{C:1,V:1}],['직접 계산하거나 코드로 돌려 검증한다',{V:3}],['대충 맞아 보여서 반올림해 쓴다',{}]]],
+  ['미공개 시험 데이터를 분석해야 한다.',[['외부 AI에 그대로 올린다',{D:1}],['민감 정보를 지우거나 사내 승인 도구를 쓴다',{S:3,D:1}],['보안 규정부터 확인한다',{S:2}],['아예 AI를 쓰지 않는다',{S:1}]]],
+  ['코드나 엑셀 수식에서 에러가 난다.',[['혼자 붙잡고 있는다',{}],['에러 메시지만 붙여 "고쳐줘"',{D:1,C:1}],['에러·환경·기대 결과·시도한 것을 함께 설명',{C:3}],['고친 결과를 테스트 데이터로 돌려 확인',{V:2,D:1}]]],
+  ['과제 보고서를 작성해야 한다.',[['처음부터 직접 쓴다',{}],['"보고서 써줘"',{D:1}],['목차와 평가 기준을 주고 섹션별 초안, 데이터는 직접',{D:3,C:1}],['문장만 다듬어 달라고 한다',{D:2}]]],
+  ['AI 분석 결론이 내 가설과 다르게 나왔다.',[['가설에 맞게 다시 써 달라고 한다',{}],['근거를 단계별로 설명하게 한다',{C:2,V:1}],['반대 근거를 찾게 하고 원데이터를 다시 본다',{V:3}],['그냥 AI 결론을 따른다',{D:1}]]]
+ ]}
+];
+const AGES=['20대','30대','40대','50대 이상'];
+const LV=['','AI 새싹','AI 활용러','AI 일잘러','AI 마스터'];
+const TYPE={
+ D:['지휘자형','일을 쪼개서 AI에게 맡기는 감각이 좋아요. 반복 업무를 시스템으로 바꾸는 타입입니다.'],
+ C:['인터뷰어형','첫 답에서 멈추지 않고 대화로 원하는 결과를 끌어내는 타입입니다.'],
+ V:['팩트체커형','AI 말을 그대로 믿지 않아요. 숫자와 출처를 확인하는 습관이 최대 강점입니다.'],
+ S:['보안관형','무엇을 AI에 올리면 안 되는지 아는 타입. 회사가 가장 안심하는 유형입니다.'],
+ Z:['관망형','아직 AI와 거리를 두는 중이에요. 시작이 반입니다.']};
+const ROAST={
+ D:['아직 AI를 검색창처럼 쓰는 중.','다음 단계: 매주 반복하는 업무 하나를 골라 입력 항목과 출력 양식이 정해진 프롬프트로 저장해 보세요.'],
+ C:['첫 답에서 멈추는 타입.','다음 단계: 결과가 아쉬우면 무엇이 왜 아쉬운지 한 문장으로 말하고 예시를 하나 붙이세요.'],
+ V:['AI 말을 너무 믿는 편.','다음 단계: 답에 숫자·이름·출처가 나오면 하나는 꼭 원문으로 확인하세요.'],
+ S:['속도는 좋은데 브레이크가 약함.','다음 단계: 올리기 전에 이름·연락처·미공개 수치를 지우고, 회사 AI 사용 규정을 한 번 읽어 두세요.']};
+const PROMPT=`지금까지 나와 나눈 대화를 바탕으로 내 AI 활용 습관을 평가해줘.
+
+기준 4가지:
+① 위임력: 어떤 일을 AI에게 맡기는지, 반복 업무를 정리해서 맡기는지
+② 대화력: 첫 답이 부족할 때 구체적으로 추가 요청하는지
+③ 검증력: AI 답의 숫자·출처·사실을 확인하는지
+④ 안전감각: 개인정보나 회사 기밀을 조심해서 다루는지
+
+각 항목을 1~5점으로 매기고, 근거가 된 내 실제 행동을 하나씩 들어줘.
+대화 기록이 부족해서 판단할 수 없는 항목은 추측하지 말고 "판단 불가"라고 해줘.
+마지막에 Lv.1~4 중 하나와, 다음에 바꾸면 좋을 습관 한 가지를 알려줘.`;
+
+const $=id=>document.getElementById(id);
+let st={job:null,age:null,i:0,ans:[],view:'start'};
+
+function job(){return JOBS.find(j=>j.id===st.job)}
+function renderStart(){
+ $('jobs').innerHTML=JOBS.map(j=>`<button class="job" data-j="${j.id}" aria-pressed="${st.job===j.id}"><b>${j.name}</b><span>${j.sub}</span></button>`).join('');
+ $('ages').innerHTML=AGES.map(a=>`<button class="chip" data-a="${a}" aria-pressed="${st.age===a}">${a}</button>`).join('');
+ $('go').disabled=!st.job;
+}
+function show(v){st.view=v;$('vStart').hidden=v!=='start';$('vQ').hidden=v!=='q';$('vR').hidden=v!=='r';window.scrollTo({top:0})}
+function renderQ(){
+ const j=job(),q=j.qs[st.i];
+ $('bar').style.width=(st.i/j.qs.length*100)+'%';
+ $('qJob').textContent=j.name+(st.age?' · '+st.age:'');
+ $('qNum').textContent=(st.i+1)+' / '+j.qs.length;
+ $('qText').textContent=q[0];
+ $('opts').innerHTML=q[1].map((o,k)=>`<li><button class="opt" data-k="${k}"><span class="k num">${'ABCD'[k]}</span><span>${o[0]}</span></button></li>`).join('');
+}
+function score(){
+ const j=job(),got={D:0,C:0,V:0,S:0},mx={D:0,C:0,V:0,S:0};let tot=0,max=0;
+ j.qs.forEach((q,i)=>{
+  max+=Math.max(...q[1].map(o=>Object.values(o[1]).reduce((a,b)=>a+b,0)));
+  for(const d in mx)mx[d]+=Math.max(...q[1].map(o=>o[1][d]||0));
+  const o=q[1][st.ans[i]];if(o)for(const d in o[1]){got[d]+=o[1][d];tot+=o[1][d]}
+ });
+ const pct={};for(const d in mx)pct[d]=mx[d]?Math.round(got[d]/mx[d]*100):0;
+ const p=max?tot/max:0,lv=p<.35?1:p<.55?2:p<.78?3:4;
+ const ord=['V','C','D','S'];
+ let top=ord.reduce((a,b)=>pct[b]>pct[a]?b:a,'V');
+ let weak=['S','V','C','D'].reduce((a,b)=>pct[b]<pct[a]?b:a,'S');
+ if(pct[top]===0)top='Z';
+ if(weak===top)weak=ord.find(d=>d!==top);
+ return {pct,lv,top,weak};
+}
+function wrap(ctx,t,maxW){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>maxW&&line){out.push(line);line=ch.trim()?ch:''}else line+=ch}if(line)out.push(line);return out}
+function rr(x,a,b,w,h){x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,h/2);else x.rect(a,b,w,h);x.fill()}
+function drawCard(r){
+ const c=$('cv'),x=c.getContext('2d'),W=1080,H=1350,j=job(),F='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',N='"Space Grotesk",'+F;
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ x.fillStyle='#1240e0';x.fillRect(0,0,W,300);
+ x.fillStyle='#ffffff';x.font='700 64px '+F;x.fillText('AI 레벨 테스트',80,140);
+ x.font='400 36px '+F;x.fillText(j.name+(st.age?' · '+st.age:''),80,215);
+ x.fillStyle='#1240e0';x.font='700 190px '+N;x.fillText('Lv.'+r.lv,72,520);
+ x.fillStyle='#0b0d12';x.font='700 58px '+F;x.fillText(LV[r.lv]+' · '+TYPE[r.top][0],80,610);
+ const dims=['D','C','V','S'];let y=700;
+ dims.forEach(d=>{
+  x.fillStyle='#4a5068';x.font='600 34px '+F;x.fillText(DIM[d],80,y+26);
+  x.fillStyle='#e3e8fa';rr(x,300,y,560,30);
+  x.fillStyle=d===r.weak?'#d92d3a':'#1240e0';rr(x,300,y,Math.max(30,560*r.pct[d]/100),30);
+  x.fillStyle='#0b0d12';x.font='700 36px '+N;x.textAlign='right';x.fillText(r.pct[d],1000,y+28);x.textAlign='left';
+  y+=78;
+ });
+ x.fillStyle='#d92d3a';x.fillRect(80,y+30,8,110);
+ x.fillStyle='#0b0d12';x.font='600 40px '+F;
+ wrap(x,'"'+ROAST[r.weak][0]+'"',860).slice(0,2).forEach((l,i)=>x.fillText(l,116,y+80+i*54));
+ x.fillStyle='#eef2ff';x.fillRect(0,H-120,W,120);
+ x.fillStyle='#1240e0';x.font='600 32px '+F;x.fillText('사이랩  ·  #AI레벨테스트',80,H-50);
+ try{const u=c.toDataURL('image/png');$('rImg').src=u;$('dl').href=u}catch(e){}
+}
+function renderR(){
+ const r=score();
+ $('rLv').textContent='Lv.'+r.lv;$('rLvName').textContent=LV[r.lv];
+ $('rType').textContent=TYPE[r.top][0];$('rDesc').textContent=TYPE[r.top][1];
+ $('rBars').innerHTML=['D','C','V','S'].map(d=>`<div class="row${d===r.weak?' weak':''}"><span>${DIM[d]}</span><span class="tr"><i style="width:${r.pct[d]}%"></i></span><span class="v num">${r.pct[d]}</span></div>`).join('');
+ $('rRoast').textContent='한 줄 팩폭: '+ROAST[r.weak][0];
+ $('rNext').textContent=ROAST[r.weak][1];
+ $('vPrompt').textContent=PROMPT;
+ st.res=r;
+ if(!st.sent){st.sent=true;window.Sailab&&Sailab.send({test:'level',job:job().name,age:st.age||'',result:TYPE[r.top][0],level:r.lv,D:r.pct.D,C:r.pct.C,V:r.pct.V,S:r.pct.S,answers:st.ans.map(i=>'ABCD'[i]).join('')})}
+ const go=()=>drawCard(r);
+ (document.fonts&&document.fonts.ready?document.fonts.ready.then(go):Promise.resolve().then(go)).catch(()=>{});
+}
+function resText(){const r=st.res,j=job();return `[사이랩 AI 레벨 테스트] 나는 Lv.${r.lv} ${LV[r.lv]} · ${TYPE[r.top][0]} (${j.name}${st.age?', '+st.age:''})\n위임 ${r.pct.D} · 대화 ${r.pct.C} · 검증 ${r.pct.V} · 안전 ${r.pct.S}\n#AI레벨테스트`}
+async function copy(t,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(t);btn.textContent='복사됨'}catch(e){btn.textContent='복사 안 됨, 직접 선택하세요'}setTimeout(()=>btn.textContent=o,1600)}
+
+$('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;st.job=b.dataset.j;renderStart()});
+$('ages').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;st.age=st.age===b.dataset.a?null:b.dataset.a;renderStart()});
+$('go').addEventListener('click',()=>{st.i=0;st.ans=[];st.sent=false;show('q');renderQ()});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.ans[st.i]=+b.dataset.k;if(st.i<job().qs.length-1){st.i++;renderQ()}else{show('r');renderR()}});
+$('back').addEventListener('click',()=>{if(st.i===0){show('start');renderStart()}else{st.i--;renderQ()}});
+$('again').addEventListener('click',()=>{st={job:st.job,age:st.age,i:0,ans:[],view:'start'};show('start');renderStart()});
+$('cpRes').addEventListener('click',e=>copy(resText(),e.currentTarget));
+$('shareRes').addEventListener('click',e=>window.Sailab&&Sailab.share(resText(),e.currentTarget));
+$('cpPrompt').addEventListener('click',e=>copy(PROMPT,e.currentTarget));
+
+function start(d){
+ if(d&&d.job&&JOBS.some(j=>j.id===d.job))st=Object.assign(st,d);
+ renderStart();
+ if(st.view==='q'&&st.job){show('q');renderQ()}
+ else if(st.view==='r'&&st.job&&st.ans.length===job().qs.length){show('r');renderR()}
+ else show('start');
+}
+window.claude?.hot?.snapshot?.(()=>({job:st.job,age:st.age,i:st.i,ans:st.ans,view:st.view}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

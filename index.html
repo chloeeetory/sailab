@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이랩 | AI랑 나 사이를 잇는 연구소</title>
+<meta name="description" content="사이랩은 AI 시대의 새로운 일하는 방식을 테스트하고 배우는 곳입니다. 1분 유형 테스트와 2분 AI 레벨 테스트를 해보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사이랩">
+<meta property="og:title" content="사이랩 | AI랑 나 사이를 잇는 연구소">
+<meta property="og:description" content="1분 유형 테스트와 2분 AI 레벨 테스트로 나의 AI 사용법을 알아보세요.">
+<meta property="og:image" content="https://chloeeetory.github.io/sailab/og-home.png">
+<meta property="og:url" content="https://chloeeetory.github.io/sailab/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+/* VOICE friendly front door for two quizzes
+   IDEA a lab noticeboard with two experiment cards pinned on it
+   PICTURE robot friends in the hero, one card per test
+   COLOUR lemon #ffe14d hero, white, ink #15161c; cobalt #1240e0 for the serious test
+   TYPE Jua display + IBM Plex Sans KR body
+   LAYOUT hero then two cards side by side; stacked on phone */
+:root{color-scheme:light;--ink:#15161c;--mut:#555a6b;--lemon:#ffe14d;--co:#1240e0}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+.dp{font-family:"Jua","IBM Plex Sans KR",sans-serif;font-weight:400}
+a:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:var(--lemon);border-bottom:3px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.brand{font-size:22px;margin:0}
+.hero h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:8px 0 12px}
+.hero p{margin:0;font-size:18px;max-width:30em}
+.crowd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.crowd svg{width:100%;height:auto;display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{display:block;border:3px solid var(--ink);border-radius:20px;padding:24px;color:inherit;text-decoration:none;box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.card .meta{font-size:15px;margin:0}
+.card h2{font-size:clamp(28px,4vw,36px);line-height:1.15;margin:6px 0 8px}
+.card p{margin:0 0 16px}
+.card .go{display:inline-block;border:3px solid var(--ink);border-radius:12px;padding:10px 18px;font-weight:700;background:#fff;color:var(--ink)}
+.fun{background:#fff6c2}
+.pro{background:var(--co);color:#fff}
+footer{font-size:13px;color:var(--mut);border-top:3px solid var(--ink)}
+@media(max-width:700px){.hero .wrap,.cards{grid-template-columns:minmax(0,1fr)}.crowd{order:-1}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <p class="brand dp">사이랩</p>
+      <h1 class="dp">AI랑 나,<br>그 사이를 연구합니다</h1>
+      <p>AI 때문에 일하는 방식이 바뀌고 있어요. 나는 AI를 어떻게 쓰고 있는지, 가볍게 확인하는 것부터 시작해 보세요.</p>
+    </div>
+    <div class="crowd" id="crowd" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap cards">
+    <a class="card fun" href="type.html">
+      <p class="meta">1분 · 10문항 · 정답 없음</p>
+      <h2 class="dp">AI랑 나, 무슨 사이?</h2>
+      <p>예의바른 집사형부터 무한 리롤러형까지. 내가 AI를 대하는 방식은 8가지 캐릭터 중 누구일까요?</p>
+      <span class="go dp">유형 테스트 하기 →</span>
+    </a>
+    <a class="card pro" href="level.html">
+      <p class="meta">2분 · 직무별 6문항</p>
+      <h2 class="dp">AI 레벨 테스트</h2>
+      <p>사무직, 마케터, 연구·엔지니어 업무 상황으로 보는 나의 AI 활용 레벨과 약점, 다음에 바꿀 습관 한 가지.</p>
+      <span class="go dp">레벨 테스트 하기 →</span>
+    </a>
+  </div>
+</main>
+<footer class="band" style="padding-block:20px"><div class="wrap">© 2026 사이랩. 테스트 문항, 캐릭터, 디자인의 무단 복제를 금합니다. 익명 통계 외의 개인정보는 수집하지 않습니다.</div></footer>
+<script src="common.js"></script>
+<script>
+{
+const C=[['#ff9db5','happy'],['#39c0ff','dizzy'],['#2ec27e','flat'],['#ff8a00','squint']];
+const eyes={happy:'<path d="M42 60q6-8 12 0M66 60q6-8 12 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ dizzy:'<circle cx="48" cy="57" r="7" stroke="#fff" stroke-width="3" fill="none"/><circle cx="48" cy="57" r="2.5" fill="#fff"/><circle cx="72" cy="57" r="7" stroke="#fff" stroke-width="3" fill="none"/><circle cx="72" cy="57" r="2.5" fill="#fff"/>',
+ flat:'<path d="M41 54h13M41 60h13M66 54h13M66 60h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ squint:'<circle cx="48" cy="57" r="8" fill="#fff"/><circle cx="50" cy="58" r="3.5" fill="#1b1d2a"/><path d="M65 57h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'};
+const bot=([c,e])=>`<svg viewBox="0 0 120 120"><ellipse cx="60" cy="114" rx="30" ry="5" fill="#15161c" opacity=".18"/><path d="M60 28V14" stroke="#15161c" stroke-width="3"/><circle cx="60" cy="12" r="5" fill="${c}" stroke="#15161c" stroke-width="3"/><rect x="44" y="90" width="32" height="20" rx="8" fill="${c}" stroke="#15161c" stroke-width="3"/><rect x="18" y="28" width="84" height="66" rx="24" fill="${c}" stroke="#15161c" stroke-width="3"/><rect x="30" y="40" width="60" height="40" rx="14" fill="#1b1d2a"/>${eyes[e]}<path d="M54 69q6 6 12 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+document.getElementById('crowd').innerHTML=C.map(bot).join('');
+// 유입 경로(?src=)를 테스트 페이지로 넘깁니다
+const q=new URLSearchParams(location.search).get('src');
+if(q&&/^[a-z0-9_-]{1,20}$/i.test(q))document.querySelectorAll('.card').forEach(a=>a.href=a.getAttribute('href')+'?src='+q.toLowerCase());
+}
+</script>
+</body>
+</html>
