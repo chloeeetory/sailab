@@ -24,8 +24,9 @@
       } catch (e) {}
     },
     // 휴대폰에서는 공유 창을 열고, 안 되면 문구를 복사합니다.
-    share: function (text, btn) {
-      var url = location.origin + location.pathname;
+    // query를 넘기면 주소 뒤에 ?query를 붙여 공유합니다(예: 'r=J').
+    share: function (text, btn, query) {
+      var url = location.origin + location.pathname + (query ? '?' + query : '');
       var label = btn.textContent;
       function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = label; }, 1600); }
       if (navigator.share) {

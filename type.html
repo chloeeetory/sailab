@@ -56,19 +56,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #2b6cff;outline-offset:3p
 .chip[aria-pressed=true]{background:var(--ink);color:#fff}
 .consent{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;cursor:pointer}
 .consent input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#15161c}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.crowd{order:-1}}
+.lbl{font-size:14px;color:var(--mut);margin:16px 0 0}
+.fban{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:4px 4px 0 var(--line);font-size:15px;line-height:1.45;width:100%}
+.fban:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.fban .fbot{width:54px;height:54px;flex:none;display:block}
+.fban .fbot svg{width:100%;height:100%;display:block}
+.fban b{font-family:"Jua","IBM Plex Sans KR",sans-serif;font-weight:400;font-size:17px}
+.fban .arw{margin-left:auto;padding-left:6px;font-weight:700;font-size:18px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.crowd{order:-1}.fban{order:-2;font-size:14px}}
 </style>
 <header class="hero band" id="vStart">
   <div class="wrap">
+    <button class="fban" id="fban" hidden></button>
     <div>
       <a class="dp" href="./" style="display:inline-block;margin:0 0 6px;font-size:20px;color:inherit;text-decoration:none">사이랩</a>
       <h1 class="dp">AI랑 나,<br>무슨 사이?</h1>
       <p>10문항 · 1분 · 정답 없음. 솔직하게 고르면 내 AI 캐릭터가 나와요.</p>
-      <p class="pl">선택 사항: 고르면 나중에 "30대 마케터 중 집사형 몇 %" 같은 통계를 공개할 때 쓰여요.</p>
-      <div class="chips" id="jobs" aria-label="직무"></div>
-      <div class="chips" id="ages" aria-label="연령대"></div>
       <button class="cta dp" id="go">시작하기</button>
-      <label class="consent"><input type="checkbox" id="consent" checked> 익명 통계(직무·연령대·결과) 제공에 동의해요. 이름·연락처는 받지 않아요.</label>
+      <p class="tiny" style="margin-top:14px">직무·연령대는 다 풀고 나서, 원하면 골라 주세요.</p>
     </div>
     <div class="crowd" id="crowd" aria-hidden="true"></div>
   </div>
@@ -95,6 +100,27 @@ button:focus-visible,a:focus-visible{outline:3px solid #2b6cff;outline-offset:3p
     <p class="qt dp" id="qt"></p>
     <ul class="opts" id="opts"></ul>
     <button class="back" id="back">← 이전 문항</button>
+  </div>
+</section>
+
+<style>
+.preh{font-size:20px;color:var(--mut);margin:0}
+.pret{font-size:clamp(28px,4.5vw,38px);line-height:1.25;margin:6px 0 10px;text-wrap:balance}
+.pre p.lead{margin:0 0 6px}
+.pre .cta{width:100%;margin-top:22px}
+</style>
+<section class="band pre" id="vPre" hidden>
+  <div class="qwrap">
+    <p class="preh dp">10문항 완료</p>
+    <h2 class="dp pret">내 AI 캐릭터가 나왔어요!</h2>
+    <p class="lead">결과 보기 전에, 선택 사항 두 가지만 골라 주세요. 안 골라도 바로 볼 수 있어요.</p>
+    <p class="lbl">직무</p>
+    <div class="chips" id="jobs" aria-label="직무"></div>
+    <p class="lbl">연령대</p>
+    <div class="chips" id="ages" aria-label="연령대"></div>
+    <label class="consent"><input type="checkbox" id="consent" checked> 익명 통계(직무·연령대·결과) 제공에 동의해요. 이름·연락처는 받지 않아요.</label>
+    <button class="cta dp" id="reveal">결과 확인하기</button>
+    <p class="tiny">동의를 풀어도 결과는 그대로 볼 수 있어요. 통계만 전송되지 않아요.</p>
   </div>
 </section>
 
@@ -142,11 +168,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #2b6cff;outline-offset:3p
         <p class="tip" id="tip"></p>
         <div class="btns">
           <button class="btn y" id="sh">공유하기</button>
+          <button class="btn" id="dl">카드 이미지 저장</button>
           <button class="btn" id="cp">결과 문구 복사</button>
           <button class="btn" id="again">다시 하기</button>
           <a class="btn" href="level.html">진지한 실력 테스트 →</a>
         </div>
-        <p class="tiny">결과 카드는 화면 캡처해서 공유하세요.</p>
+        <p class="tiny">카드 이미지는 저장해서 그대로 올릴 수 있어요.</p>
       </div>
     </div>
     <div class="all">
@@ -216,6 +243,53 @@ function bot(k){
  return `<svg viewBox="0 0 120 120" role="img" aria-label="${t.n} 캐릭터"><ellipse cx="60" cy="114" rx="30" ry="5" fill="#15161c" opacity=".18"/><path d="M60 28V14" stroke="#15161c" stroke-width="3"/><circle cx="60" cy="12" r="5" fill="${c}" stroke="#15161c" stroke-width="3"/><rect x="44" y="90" width="32" height="20" rx="8" fill="${c}" stroke="#15161c" stroke-width="3"/><rect x="18" y="28" width="84" height="66" rx="24" fill="${c}" stroke="#15161c" stroke-width="3"/><path d="M26 40q4-6 12-7" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/><rect x="30" y="40" width="60" height="40" rx="14" fill="#1b1d2a"/>${eyes(t.e)}<path d="${mouth}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>${acc(t.a,c)}</svg>`;
 }
 
+const FB='"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif',FJ='"Jua","IBM Plex Sans KR",sans-serif';
+function rrect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrapLines(g,text,max){const out=[];let line='';for(const ch of String(text)){if(ch==='\n'){out.push(line);line='';continue}const t=line+ch;if(line&&g.measureText(t).width>max){out.push(line);line=ch}else line=t}if(line)out.push(line);return out}
+function svgImg(svg,size){return new Promise((res,rej)=>{const s=svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" ');const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})}
+async function fontsReady(){try{await document.fonts.ready;await Promise.all([document.fonts.load('400 100px "Jua"'),document.fonts.load('600 38px "IBM Plex Sans KR"'),document.fonts.load('400 30px "IBM Plex Sans KR"')])}catch(e){}}
+async function cardCanvas(k){
+ const t=T[k];await fontsReady();
+ const W=900,H=1120,ink='#15161c',cx=W/2;
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const g=cv.getContext('2d');
+ g.fillStyle=t.c;g.fillRect(0,0,W,H);
+ rrect(g,16,16,W-32,H-32,40);g.lineWidth=8;g.strokeStyle=ink;g.stroke();
+ const fg=t.lt?ink:'#fff';
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=fg;
+ g.font='600 38px '+FB;
+ g.fillText(st.mine===k?'당신은':'이 유형은',cx,152);
+ let fs=100;g.font='400 100px '+FJ;
+ while(g.measureText(t.n).width>W-160&&fs>52){fs-=4;g.font='400 '+fs+'px '+FJ}
+ g.fillText(t.n,cx,152+Math.round(fs*0.86)+14);
+ g.font='600 36px '+FB;
+ let y=152+Math.round(fs*0.86)+14+50;
+ wrapLines(g,t.tl,W-170).forEach(l=>{g.fillText(l,cx,y);y+=46});
+ const box=360,img=await svgImg(bot(k),720),top=y+26;
+ g.drawImage(img,cx-box/2,top,box,box);
+ y=top+box+54;
+ g.font='400 30px '+FB;
+ wrapLines(g,t.d,W-180).slice(0,4).forEach(l=>{g.fillText(l,cx,y);y+=46});
+ g.textAlign='right';g.font='400 30px '+FJ;g.globalAlpha=.85;
+ g.fillText('사이랩 · #AI랑나무슨사이',W-56,H-62);g.globalAlpha=1;
+ return cv;
+}
+async function saveCard(){
+ const k=st.show,btn=$('dl');if(!T[k])return;
+ const label=btn.textContent;btn.disabled=true;btn.textContent='만드는 중...';
+ let href='',blob=null;
+ try{
+  const cv=await cardCanvas(k);
+  blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  href=blob?URL.createObjectURL(blob):cv.toDataURL('image/png');
+  const a=document.createElement('a');a.href=href;a.download='sailab-'+k+'.png';a.rel='noopener';
+  if(!('download' in a)){window.open(href,'_blank');btn.textContent='새 창에서 저장하세요'}
+  else{document.body.appendChild(a);a.click();a.remove();btn.textContent='저장됐어요'}
+ }catch(e){btn.textContent='저장이 안 돼요'}
+ setTimeout(()=>{try{if(blob&&href)URL.revokeObjectURL(href)}catch(e){}},5000);
+ setTimeout(()=>{btn.textContent=label;btn.disabled=false},1800);
+}
+
 const $=id=>document.getElementById(id);
 let st={i:0,ans:[],view:'start',show:null,job:null,age:null};
 function chips(){$('jobs').innerHTML=JOBS.map(j=>`<button class="chip" data-j="${j}" aria-pressed="${st.job===j}">${j}</button>`).join('');$('ages').innerHTML=AGES.map(a=>`<button class="chip" data-a="${a}" aria-pressed="${st.age===a}">${a}</button>`).join('')}
@@ -224,7 +298,7 @@ $('jobs').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!
 $('ages').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;st.age=st.age===b.dataset.a?null:b.dataset.a;chips()});
 $('crowd').innerHTML=ORDER.map(k=>`<div class="bob">${bot(k)}</div>`).join('');
 
-function view(v){st.view=v;$('vStart').hidden=v!=='start';$('vQ').hidden=v!=='q';$('vR').hidden=v!=='r';window.scrollTo({top:0})}
+function view(v){st.view=v;$('vStart').hidden=v!=='start';$('vQ').hidden=v!=='q';$('vPre').hidden=v!=='pre';$('vR').hidden=v!=='r';window.scrollTo({top:0})}
 function renderQ(){
  const q=Q[st.i];
  $('dots').innerHTML=Q.map((_,i)=>`<i class="${i<=st.i?'on':''}"></i>`).join('');
@@ -249,23 +323,42 @@ function renderR(k){
 }
 async function copy(btn){
  const t=T[st.show],o=btn.textContent;
- const txt=`[사이랩 | AI랑 나, 무슨 사이?] 나는 "${t.n}"\n${t.tl}\n#AI랑나무슨사이`;
- try{await navigator.clipboard.writeText(txt);btn.textContent='복사됐어요'}catch(e){btn.textContent='복사가 안 돼요'}
+ const txt=`[사이랩 | AI랑 나, 무슨 사이?] 나는 "${t.n}"\n${t.tl}\n${shotUrl(st.show)}\n#AI랑나무슨사이`;
+ try{await navigator.clipboard.writeText(txt);btn.textContent='복사됐어요'}catch(e){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');btn.textContent='복사됐어요'}catch(_){btn.textContent='복사가 안 돼요'}
+  ta.remove();
+ }
  setTimeout(()=>btn.textContent=o,1600);
 }
-$('go').addEventListener('click',()=>{st.i=0;st.ans=[];view('q');renderQ()});
-$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.ans[st.i]=+b.dataset.k;if(st.i<Q.length-1){st.i++;renderQ()}else{st.mine=result();window.Sailab&&Sailab.send({test:'type',job:st.job||'',age:st.age||'',result:T[st.mine].n,answers:st.ans.map(i=>'ABCD'[i]).join('')});view('r');renderR(st.mine)}});
+function shotUrl(k){return location.origin+location.pathname+'?r='+k}
+function banner(){
+ const el=$('fban');if(!el)return;
+ let r='';try{r=(new URLSearchParams(location.search).get('r')||'').toUpperCase()}catch(e){}
+ if(!T[r]||st.started){el.hidden=true;el.innerHTML='';return}
+ el.hidden=false;
+ el.innerHTML=`<span class="fbot">${bot(r)}</span><span>친구는 <b>'${T[r].n}'</b>이 나왔대요!<br>나는 무슨 사이일까?</span><span class="arw">→</span>`;
+ el.setAttribute('aria-label','친구는 '+T[r].n+'이 나왔어요. 나도 해보기');
+}
+function begin(){st.started=true;st.i=0;st.ans=[];view('q');renderQ();banner()}
+$('go').addEventListener('click',begin);
+$('fban').addEventListener('click',begin);
+$('reveal').addEventListener('click',()=>{const t=T[st.mine];window.Sailab&&Sailab.send({test:'type',job:st.job||'',age:st.age||'',result:t.n,answers:st.ans.map(i=>'ABCD'[i]).join('')});view('r');renderR(st.mine)});
+$('dl').addEventListener('click',saveCard);
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;st.ans[st.i]=+b.dataset.k;if(st.i<Q.length-1){st.i++;renderQ()}else{st.mine=result();view('pre')}});
 $('back').addEventListener('click',()=>{if(st.i===0)view('start');else{st.i--;renderQ()}});
-$('again').addEventListener('click',()=>{st={i:0,ans:[],view:'start',show:null,job:st.job,age:st.age};chips();view('start')});
+$('again').addEventListener('click',()=>{st={i:0,ans:[],view:'start',show:null,job:st.job,age:st.age};chips();view('start');banner()});
 $('cp').addEventListener('click',e=>copy(e.currentTarget));
-$('sh').addEventListener('click',e=>{const t=T[st.show];window.Sailab&&Sailab.share(`[사이랩 | AI랑 나, 무슨 사이?] 나는 "${t.n}"\n${t.tl}`,e.currentTarget)});
+$('sh').addEventListener('click',e=>{const t=T[st.show];window.Sailab?Sailab.share(`[사이랩 | AI랑 나, 무슨 사이?] 나는 "${t.n}"\n${t.tl}`,e.currentTarget,'r='+st.show):copy(e.currentTarget)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;renderR(b.dataset.t);$('card').scrollIntoView({behavior:'smooth',block:'start'})});
 
 function start(d){
  if(d&&Array.isArray(d.ans))Object.assign(st,d);
  if(st.view==='q'){view('q');renderQ()}
+ else if(st.view==='pre'){view('pre')}
  else if(st.view==='r'&&st.show&&T[st.show]){view('r');renderR(st.show)}
  else view('start');
+ banner();
 }
 window.claude?.hot?.snapshot?.(()=>({i:st.i,ans:st.ans,view:st.view,show:st.show,mine:st.mine}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
