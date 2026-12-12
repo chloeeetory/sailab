@@ -263,7 +263,7 @@ async function cardCanvas(k){
  while(g.measureText(t.n).width>W-160&&fs>52){fs-=4;g.font='400 '+fs+'px '+FJ}
  g.fillText(t.n,cx,152+Math.round(fs*0.86)+14);
  g.font='600 36px '+FB;
- let y=152+Math.round(fs*0.86)+14+50;
+ let y=152+Math.round(fs*0.86)+14+58;
  wrapLines(g,t.tl,W-170).forEach(l=>{g.fillText(l,cx,y);y+=46});
  const box=360,img=await svgImg(bot(k),720),top=y+26;
  g.drawImage(img,cx-box/2,top,box,box);
